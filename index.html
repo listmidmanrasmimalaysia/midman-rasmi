@@ -30,7 +30,8 @@ main{max-width:680px;margin:auto;padding:40px 20px 120px}
 .category.active{background:#000;color:#fff}
 .card{background:#f8f8f8;border:1px solid #e5e5e5;border-radius:20px;padding:16px;display:flex;gap:14px;margin-bottom:14px}
 body.dark .card{background:#111;border-color:#222}
-.avatar{width:60px;height:60px;border-radius:14px;background:#000;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:900;flex-shrink:0}
+.avatar{width:60px;height:60px;border-radius:14px;background:#000;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:900;flex-shrink:0;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .card-info{flex:1}.card-name{font-weight:900}.card-desc{color:#777;font-size:12px;margin:4px 0 10px}
 .contact-btn{width:100%;height:40px;border:0;border-radius:12px;background:#000;color:#fff;font-weight:800}
 .float-btn{position:fixed;right:20px;bottom:25px;width:56px;height:56px;border:0;border-radius:16px;background:#000;color:#fff;font-size:32px;z-index:100}
@@ -82,7 +83,6 @@ body.dark .info-btn-white{background:#111;color:#fff;border-color:#333}
 
 <section id="scammerPage" class="scammer-section">
 <div class="hero"><div class="badge" style="background:#ed101d">🚨 PENGKALAN DATA</div><h1>SENARAI HITAM<br>SCAMMER</h1></div>
-
 <div class="checker">
 <h3>🚨 REPORT SCAMMER</h3>
 <p style="color:#777;font-size:13px;margin:8px 0 16px;line-height:1.6">Isi borang ni, report akan terus masuk ke email admin untuk disemak.</p>
@@ -105,7 +105,6 @@ body.dark .info-btn-white{background:#111;color:#fff;border-color:#333}
 <div id="reportResult" class="result"></div>
 </form>
 </div>
-
 <div id="scammerList"></div>
 </section>
 
@@ -132,24 +131,26 @@ body.dark .info-btn-white{background:#111;color:#fff;border-color:#333}
 
 <script>
 const midmans=[
-{name:"MID ZANX",desc:"Trusted Midman Malaysia",verified:true,initial:"M",whatsapp:"60175970694"},
-{name:"MIDMAN BUBU",desc:"Trusted Midman Malaysia",verified:true,initial:"K",whatsapp:"60175864458"},
-{name:"MID KUSA",desc:"Trusted Midman Malaysia",verified:true,initial:"K",whatsapp:"601170130314"},
-{name:"MID LEX",desc:"Trusted Midman Malaysia",verified:true,initial:"L",whatsapp:"60123456789"},
-{name:"MID MANZ",desc:"Trusted Midman Malaysia",verified:true,initial:"M",whatsapp:"60123456789"},
-{name:"AJIMIXSTORE",desc:"Trusted Midman Malaysia",verified:true,initial:"A",whatsapp:"60183808201"},
-{name:"KEYZZ GAMING",desc:"Trusted Midman Malaysia",verified:true,initial:"K",whatsapp:"601162626736"},
-{name:"MID GWEN",desc:"Trusted Midman Malaysia",verified:true,initial:"G",whatsapp:"601151824934"}];
+{name:"MID ZANX",desc:"Trusted Midman Malaysia",verified:true,pfp:"https://i.ibb.co/ns98TTjq/LOGO-MID-ZANX-BE47-AE6.png",initial:"M",whatsapp:"60175970694"},
+{name:"MIDMAN BUBU",desc:"Trusted Midman Malaysia",verified:true,pfp:"",initial:"B",whatsapp:"60123456789"},
+{name:"MID KUSA",desc:"Trusted Midman Malaysia",verified:true,pfp:"",initial:"K",whatsapp:"60123456789"},
+{name:"MID LEX",desc:"Trusted Midman Malaysia",verified:true,pfp:"",initial:"L",whatsapp:"60123456789"},
+{name:"MID MANZ",desc:"Trusted Midman Malaysia",verified:true,pfp:"",initial:"M",whatsapp:"60123456789"},
+{name:"AJIMIXSTORE",desc:"Trusted Midman Malaysia",verified:true,pfp:"",initial:"A",whatsapp:"60123456789"},
+{name:"KEYZZ GAMING",desc:"Trusted Midman Malaysia",verified:true,pfp:"",initial:"K",whatsapp:"60123456789"},
+{name:"MID GWEN",desc:"Trusted Midman Malaysia",verified:true,pfp:"",initial:"G",whatsapp:"60123456789"}];
 
-/* ===== LETAK NOMBOR SCAMMER KAT SINI ===== */
 const scammers=[
+{name:"Ali Scammer",phone:"011-3982 1092",bank:"Maybank 1234567890",status:"Disahkan Scammer"},
+{name:"Abu Scammer",phone:"012-345 6789",bank:"CIMB 9876543210",status:"Disahkan Scammer"},
 {name:"Contoh Scammer",phone:"010-000 0000",bank:"Tidak dinyatakan",status:"Dalam siasatan"}
 ];
-/* ===== TAMBAH BARIS BARU ATAS NI ===== */
 
 function loadMidman(list=midmans){
 let c=document.getElementById("midmanList");c.innerHTML="";
-list.forEach(p=>{c.innerHTML+=`<div class="card"><div class="avatar">${p.initial}</div><div class="card-info"><div class="card-name">${p.name} ✓</div><div class="card-desc">${p.desc}</div><button class="contact-btn" onclick="window.open('https://wa.me/${p.whatsapp}')">HUBUNGI</button></div></div>`});
+list.forEach(p=>{
+let avatar=p.pfp?`<img src="${p.pfp}" alt="${p.name}">`:p.initial;
+c.innerHTML+=`<div class="card"><div class="avatar">${avatar}</div><div class="card-info"><div class="card-name">${p.name} ✓</div><div class="card-desc">${p.desc}</div><button class="contact-btn" onclick="window.open('https://wa.me/${p.whatsapp}')">HUBUNGI</button></div></div>`});
 document.getElementById("totalCount").innerText=`(${midmans.length})`;
 document.getElementById("verifiedCount").innerText=`(${midmans.filter(m=>m.verified).length})`;
 }
